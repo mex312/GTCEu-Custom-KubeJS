@@ -13,7 +13,7 @@ ServerEvents.recipes(event => {
                 "8x gtceu:brass_foil",
                 "gtceu:copper_foil",
                 "4x " + core,
-                "gunpowder"
+                "4x gunpowder"
             )
             .itemOutputs(
                 Item.of('tacz:ammo', stack / 2, '{AmmoId:"tacz:' + name + '"}')
@@ -58,4 +58,88 @@ ServerEvents.recipes(event => {
     craftAmmo("58x42",     60,  "gtceu:steel_bolt");
     craftAmmo("762x39",    60,  "gtceu:lead_bolt");
     craftAmmo("762x54",    60,  "gtceu:steel_bolt");
+
+    // -------------- 12 GAUGE --------------
+
+    greg
+        .assembler("gtceu:ammo_12g")
+        .itemInputs(
+            "2x gtceu:brass_foil",
+            "6x gtceu:polyethylene_foil",
+            "9x gtceu:lead_nugget",
+            "4x gunpowder"
+        )
+        .itemOutputs(
+            Item.of('tacz:ammo', 18, '{AmmoId:"tacz:12g"}')
+        )
+        .circuit(id)
+        .duration(200)
+        .EUt(16);
+
+    greg
+        .assembler("gtceu:ammo_12g_cheap")
+        .itemInputs(
+            "2x gtceu:brass_foil",
+            "6x gtceu:polyethylene_foil",
+            "9x gtceu:lead_nugget",
+            "createbigcannons:nitropowder"
+        )
+        .itemOutputs(
+            Item.of('tacz:ammo', 36, '{AmmoId:"tacz:12g"}')
+        )
+        .circuit(id)
+        .duration(200)
+        .EUt(16);
+
+    id++;
+
+    // -------------- 40MM GRENADE --------------
+
+    greg
+        .assembler("gtceu:ammo_40mm")
+        .itemInputs(
+            "8x gtceu:steel_foil",
+            "8x gunpowder"
+        )
+        .itemOutputs(
+            Item.of('tacz:ammo', 3, '{AmmoId:"tacz:40mm"}')
+        )
+        .circuit(id)
+        .duration(200)
+        .EUt(16);
+
+    greg
+        .assembler("gtceu:ammo_40mm_cheap")
+        .itemInputs(
+            "8x gtceu:steel_foil",
+            "2x createbigcannons:nitropowder"
+        )
+        .itemOutputs(
+            Item.of('tacz:ammo', 6, '{AmmoId:"tacz:40mm"}')
+        )
+        .circuit(id)
+        .duration(200)
+        .EUt(16);
+    
+    id++;
+
+    // -------------- RPG ROCKET --------------
+
+    greg
+        .assembler("gtceu:ammo_rpg_rocket")
+        .itemInputs(
+            "2x gtceu:steel_plate",
+            "gtceu:steel_rod",
+            "gtceu:small_steel_spring",
+            "8x gunpowder",
+            "2x createbigcannons:nitropowder"
+        )
+        .itemOutputs(
+            Item.of('tacz:ammo', 3, '{AmmoId:"tacz:rpg_rocket"}')
+        )
+        .circuit(id)
+        .duration(200)
+        .EUt(16);
+
+    id++;
 });
